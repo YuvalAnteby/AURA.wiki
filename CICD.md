@@ -34,6 +34,10 @@ On a backend push to main, `backend-ci.yml` uploads the tested image. After the 
 
 Release Please opens a backend PR with the version, lockfile, manifest and changelog. The initial release is configured as 0.1.0. Review and merge when ready. The release creates `backend-vX.Y.Z` and a GitHub release, then promotes the matching verified image to `X.Y.Z` and `latest`. Deployment stays manual. On the Pi, set `AURA_TAG` in `deploy/.env` and run `docker compose pull && docker compose up -d` from `deploy/`. Pin the previous compatible version to roll back. See the deployment README for setup and hardware checks.
 
+## Provision an ESP node
+
+Pending [PR #10](https://github.com/YuvalAnteby/AURA/pull/10). On a fresh install, copy `deploy/mosquitto/acl.example` to `deploy/mosquitto/acl` and create the backend and monitor passwords as described in the deployment README. From the repository root, run `./deploy/scripts/add-node.sh esp-a1b2c3` with the actual node ID. Enter a unique password at the prompt and configure the same credentials on the board. The script grants access only to that node’s topics and signals a running broker to reload. Keep the generated ACL and password file out of Git.
+
 ## Local checks
 
 In `backend/` with Node 26, run the following checks. The migration check includes the build.
