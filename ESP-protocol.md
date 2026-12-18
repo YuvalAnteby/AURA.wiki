@@ -128,7 +128,7 @@ docker compose exec mosquitto mosquitto_pub -u backend -P '<backend password>' \
 
 ## Tested
 
-These were checked on board `esp-2f12f4` with an Edifier speaker during the PRs above:
+These were checked on board `esp-2f12f4` with an Edifier speaker in [#55](https://github.com/YuvalAnteby/AURA/pull/55), [#57](https://github.com/YuvalAnteby/AURA/pull/57), [#58](https://github.com/YuvalAnteby/AURA/pull/58), [#59](https://github.com/YuvalAnteby/AURA/pull/59) and [#60](https://github.com/YuvalAnteby/AURA/pull/60), where each PR records its results:
 - send, sequences, `busy`, invalid commands, offline and broker-restart behavior;
 - learn, timeout and held buttons, plus learn followed by replay;
 - the serial console, including fragmented input and oversized lines;

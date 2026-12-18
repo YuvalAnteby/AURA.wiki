@@ -1,18 +1,16 @@
 ## Checks and releases
 
-This guide describes the proposed workflow for [PR #15](https://github.com/YuvalAnteby/AURA/pull/15). Check the PR and repository settings for rollout status.
-
 Every pull request, including a stacked PR against a feature branch, and every push to `main` runs `ci.yml`. Gitleaks scans repository history. The **CI passed** gate requires successful change detection, a clean scan and success from each selected workflow. An unexpected skip, failure or cancellation blocks the gate.
 
 | Changes | Additional checks | Delivery on main |
 |---|---|---|
 | `backend/` | Format, typed lint, strict TypeScript, Vitest, build, SQLite migration drift, ARM64 image build, Trivy and Compose smoke test | GHCR and Release Please |
 | `deploy/`, backend workflows or release configuration | Same backend checks | None on their own |
-| `firmware/` or `firmware-ci.yml` | PlatformIO ESP32-S3 build with nonfatal warnings | None |
+| `firmware/` or `firmware-ci.yml` | PlatformIO ESP32-S3 build with nonfatal warnings, then native unit tests (`pio test -e native`) | None |
 | `ci.yml` | Both services | Only if backend files changed |
 | Other files alone | No service builds | None |
 
-The path filters use the PR target or previous main tip. Mixed changes run the union of checks. The smoke test starts the built image with fresh SQLite storage and a password-protected Mosquitto broker. It checks HTTP health, MQTT connectivity and the package version. Verify flashing, IR timing, loopback and actual appliance behavior on hardware.
+The path filters use the PR target or previous main tip. Mixed changes run the union of checks. The smoke test starts the built image with fresh SQLite storage and a password-protected Mosquitto broker. It checks HTTP health, MQTT connectivity and the package version. CI has no board: verify flashing, IR emission and what the appliance actually does on hardware, and record the results in the PR.
 
 ## Branch rules and GitHub setup
 
@@ -36,7 +34,7 @@ Release Please opens a backend PR with the version, lockfile, manifest and chang
 
 ## Provision an ESP node
 
-Pending [PR #10](https://github.com/YuvalAnteby/AURA/pull/10). On a fresh install, copy `deploy/mosquitto/acl.example` to `deploy/mosquitto/acl` and create the backend and monitor passwords as described in the deployment README. From the repository root, run `./deploy/scripts/add-node.sh esp-a1b2c3` with the actual node ID. Enter a unique password at the prompt and configure the same credentials on the board. The script grants access only to that node’s topics and signals a running broker to reload. Keep the generated ACL and password file out of Git.
+On a fresh install, copy `deploy/mosquitto/acl.example` to `deploy/mosquitto/acl` and create the backend and monitor passwords as described in the deployment README. From the repository root, run `./deploy/scripts/add-node.sh esp-a1b2c3` with the actual node ID. Enter a unique password at the prompt and configure the same credentials on the board (see [ESP node protocol](ESP-protocol#node-identity-and-provisioning)). The script grants access only to that node’s topics and signals a running broker to reload. Keep the generated ACL and password file out of Git.
 
 ## Local checks
 
@@ -51,7 +49,7 @@ npm test
 npm run migration:check
 ```
 
-In `firmware/esp32-ir-node/` run `pio run` with PlatformIO Core 6.2.0. For the stack test on Apple Silicon, free ports 1883 and 3000, start Docker and run from the repository root.
+In `firmware/esp32-ir-node/` run `pio run -e esp32-s3-devkitc-1` and `pio test -e native` with PlatformIO Core 6.2.0. For the stack test on Apple Silicon, free ports 1883 and 3000, start Docker and run from the repository root.
 
 ```bash
 docker build --pull -t aura-backend:ci backend

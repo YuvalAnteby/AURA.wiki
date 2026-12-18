@@ -1,6 +1,6 @@
 ## Backend REST API
 
-The frontend approved the contract on 6 December 2026. Coordinate changes to existing endpoints with the frontend team. New endpoints can be added. The health version field is included in [PR #15](https://github.com/YuvalAnteby/AURA/pull/15).
+The frontend approved the contract on 6 December 2026. Coordinate changes to existing endpoints with the frontend team. New endpoints can be added.
 
 In `backend/`, run `npm run dev`. Open [Swagger UI](http://localhost:3000/docs) to try requests or use the [OpenAPI document](http://localhost:3000/docs/openapi.json) to generate a typed client. Both are generated from the code and disabled in production.
 
