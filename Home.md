@@ -4,5 +4,6 @@ AURA is a home infrared remote system. ESP32-S3 nodes receive and transmit IR si
 
 - [Backend REST API](API) covers requests, validation, errors and the OpenAPI document.
 - [CI and releases](CI) explains PR checks, branch rules, backend image publishing and firmware builds.
+- [ESP node protocol](ESP-protocol) covers MQTT topics, commands, replies, limits, provisioning and the serial console.
 
 The guides cover work under review in [PR #15](https://github.com/YuvalAnteby/AURA/pull/15) and its dependencies. Check the branch you are using before running the examples.
