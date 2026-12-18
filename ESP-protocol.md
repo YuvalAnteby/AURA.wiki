@@ -1,6 +1,6 @@
 How the backend, or you at a terminal, talks to an ESP32-S3 IR node: MQTT topics, commands, replies, limits, and the serial console. The contract was decided in [issue #3](https://github.com/YuvalAnteby/AURA/issues/3), and [Architecture](Architecture) explains the design around it. This page describes what the firmware in `firmware/esp32-ir-node/` implements.
 
-> **Not in `dev` yet:** the hardware carrier, the serial console and this page land with [PR #58](https://github.com/YuvalAnteby/AURA/pull/58), [PR #59](https://github.com/YuvalAnteby/AURA/pull/59) and [PR #60](https://github.com/YuvalAnteby/AURA/pull/60). Send and learn over MQTT are already in `dev`.
+> **Not in `dev` yet:** removing the built-in mute demo lands with [PR #60](https://github.com/YuvalAnteby/AURA/pull/60). Everything else on this page is in `dev`.
 
 ## Node identity and provisioning
 
