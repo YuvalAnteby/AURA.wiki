@@ -1,7 +1,5 @@
 How the backend, or you at a terminal, talks to an ESP32-S3 IR node: MQTT topics, commands, replies, limits, and the serial console. The contract was decided in [issue #3](https://github.com/YuvalAnteby/AURA/issues/3), and [Architecture](Architecture) explains the design around it. This page describes what the firmware in `firmware/esp32-ir-node/` implements.
 
-> **Not in `dev` yet:** removing the built-in mute demo lands with [PR #60](https://github.com/YuvalAnteby/AURA/pull/60). Everything else on this page is in `dev`.
-
 ## Node identity and provisioning
 
 - **Node ID:** `esp-` plus the last three bytes of the board's factory MAC in lowercase hex, e.g. `esp-2f12f4`. It is never configured by hand, and the board prints it on serial at boot (`Node ID: esp-2f12f4`).

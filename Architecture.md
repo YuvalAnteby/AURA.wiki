@@ -95,8 +95,7 @@ The firmware keeps the network and the IR work apart:
 | Part | State |
 |---|---|
 | Broker, presence and node registration in the backend | in `dev` |
-| Node: send, sequences, learn, hardware carrier, serial console | in `dev` |
-| Node: built-in mute demo removed | in review ([#60](https://github.com/YuvalAnteby/AURA/pull/60)) |
+| Node: send, sequences, learn, hardware carrier, serial console; no built-in demo | in `dev` |
 | Backend: command queue, timeouts, send and learn through the API | planned ([#24](https://github.com/YuvalAnteby/AURA/issues/24), [#26](https://github.com/YuvalAnteby/AURA/issues/26), [#27](https://github.com/YuvalAnteby/AURA/issues/27)) |
 | Device/button data model, language layer | planned ([#22](https://github.com/YuvalAnteby/AURA/issues/22), [#39](https://github.com/YuvalAnteby/AURA/issues/39)) |
 
