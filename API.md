@@ -29,11 +29,12 @@ Rooms give nodes a human-readable location, such as “Living room”.
 | `GET /rooms` | — | 200, rooms sorted by name | — |
 | `POST /rooms` | Required `name` and optional `description` | 201, created room | 400 invalid, 409 name taken |
 | `PATCH /rooms/:id` | Optional `name` and `description` | 200, updated room | 400, 404, 409 |
-| `DELETE /rooms/:id` | — | 204, nodes become unassigned | 404 |
+| `DELETE /rooms/:id` | — | 204, nodes become unassigned | 400 non-numeric ID, 404, 409 room contains devices |
 
 - Names are trimmed, unique and 1–50 characters long.
 - Descriptions are trimmed and limited to 500 characters. Send `null` to clear a description.
 - Unknown fields return 400.
+- A room that contains devices cannot be deleted. The request returns 409 and changes nothing.
 
 ## Nodes
 
@@ -55,5 +56,7 @@ The backend creates an ESP IR node automatically on its first MQTT connection. T
 |---|---|---|---|
 | `GET /nodes` | — | 200, nodes sorted by ID with their room or `null` | — |
 | `PATCH /nodes/:id` | Required `roomId`, a number to assign or `null` to unassign | 200, updated node | 404 unknown node, 400 unknown room or missing or invalid roomId |
+
+Moving or unassigning a node also clears it from any devices left in its previous room. The devices, their buttons and learned signals are kept.
 
 MQTT status updates determine `online` and `lastSeenAt`. The latter records the last status change.
